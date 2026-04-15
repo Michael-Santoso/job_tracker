@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+
+      <header>
+        <div class="logo-group">
+          <div class="logo-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            </svg>
+          </div>
+          <span class="logo-text">JobTracker</span>
+        </div>
+        <div class="conn-row">
+          <span id="conn-dot" class="conn-dot gray"></span>
+          <span id="conn-text" class="conn-label">Connecting...</span>
+        </div>
+      </header>
+
+      <div id="panel-main">
+
+        <!-- Not-connected hint -->
+        <div id="not-connected-hint" class="hint-box hidden">
+          <p>Open <strong>JobTracker</strong> in a tab to connect automatically.</p>
+          <button id="btn-open-webapp" class="btn btn-secondary btn-sm">Open App</button>
+        </div>
+
+        <!-- Applied checkbox -->
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-applied" />
+          <span>Already applied for this job</span>
+        </label>
+
+        <!-- Capture button -->
+        <button id="btn-capture" class="btn btn-primary btn-large" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span id="btn-label">Capture Job</span>
+        </button>
+
+        <!-- Progress -->
+        <div id="progress-area" class="hidden">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <p id="progress-text" class="status-msg"></p>
+        </div>
+
+        <!-- Success -->
+        <div id="result-area" class="hidden">
+          <div class="result-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Job saved!</span>
+          </div>
+          <button id="btn-open-app" class="btn btn-secondary btn-sm">Open App</button>
+        </div>
+
+        <!-- Error -->
+        <div id="error-area" class="hidden">
+          <p id="error-text" class="error-msg"></p>
+          <button id="btn-retry" class="btn btn-secondary btn-sm">Retry</button>
+        </div>
+
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
